@@ -1,0 +1,57 @@
+    <!-- ===== INÍCIO: COR, TEMA E ACESSIBILIDADE (cole no <head>, logo depois de <meta name="viewport">) ===== -->
+    <!-- O celular/navegador não pode mudar as cores: o script abaixo troca este valor para "dark" (temas Escuro e Marrom)
+         ou "only light" (temas Claro e Vintage) antes de a página aparecer; o mesmo vale para theme-color (cor da barra do navegador).
+         Se a página já tiver uma <meta name="theme-color">, APAGUE a antiga: esta a substitui. "darkreader-lock" bloqueia a extensão Dark Reader. -->
+    <meta name="color-scheme" content="dark">
+    <meta name="darkreader-lock">
+    <meta name="theme-color" content="#2B231D">
+    <script>
+        (function () {
+            var r = document.documentElement;
+
+            // ---- Tema (Claro, Escuro, Marrom, Vintage). Padrão: Escuro. Chave "uy-tema".
+            var TEMAS = {
+                claro:   { escuro: false, cor: '#F9F5EE' },
+                escuro:  { escuro: true,  cor: '#2B231D' },
+                marrom:  { escuro: true,  cor: '#432F22' },
+                vintage: { escuro: false, cor: '#EFE1C4' }
+            };
+            var tema = 'escuro';
+            try {
+                var salvo = localStorage.getItem('uy-tema');
+                if (salvo && TEMAS.hasOwnProperty(salvo)) tema = salvo;
+            } catch (e) {}
+            var t = TEMAS[tema];
+            if (t.escuro) r.classList.add('tema-escuro'); else r.classList.remove('tema-escuro');
+            r.setAttribute('data-tema', tema);
+            var esquema = t.escuro ? 'dark' : 'only light';
+            r.style.colorScheme = esquema;
+            function meta(nome, valor) {
+                var m = document.querySelector('meta[name="' + nome + '"]');
+                if (!m) { m = document.createElement('meta'); m.name = nome; document.head.appendChild(m); }
+                m.setAttribute('content', valor);
+            }
+            meta('color-scheme', esquema);
+            meta('theme-color', t.cor);
+
+            // ---- Preferências de acessibilidade. Chave "uy-acessib" (JSON).
+            var ESCALAS = [0.875, 0.9375, 1, 1.125, 1.25, 1.375, 1.5]; // passos -2 … +4 (0 = padrão)
+            var OPCOES = { contraste: 'a11y-contraste', espacamento: 'a11y-espacamento', dislexia: 'a11y-dislexia',
+                           links: 'a11y-links', pausar: 'a11y-pausar', cursor: 'a11y-cursor', leitura: 'a11y-leitura' };
+            var p = {};
+            try { p = JSON.parse(localStorage.getItem('uy-acessib') || '{}') || {}; } catch (e) { p = {}; }
+            var passo = parseInt(p.fonte, 10);
+            if (isNaN(passo)) passo = 0;
+            passo = Math.max(-2, Math.min(4, passo));
+            if (passo !== 0) r.style.setProperty('--uy-escala', String(ESCALAS[passo + 2]));
+            for (var k in OPCOES) {
+                if (OPCOES.hasOwnProperty(k) && (p[k] === 1 || p[k] === true)) r.classList.add(OPCOES[k]);
+            }
+
+            // ---- Animações de entrada (scroll-reveal.js)
+            r.classList.add('js-reveal');
+            // Plano B: se o scroll-reveal.js não carregar, nada fica escondido.
+            setTimeout(function () { if (!window.__uyReveal) r.classList.remove('js-reveal'); }, 3000);
+        })();
+    </script>
+    <!-- ===== FIM: COR, TEMA E ACESSIBILIDADE ===== -->

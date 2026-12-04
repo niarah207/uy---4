@@ -1,0 +1,60 @@
+        <!-- ===== INÍCIO: ACESSIBILIDADE + TEMA (dentro de <header class="cabecalho">, no lugar do antigo <button id="btn-tema">, antes do botão hambúrguer) ===== -->
+        <button class="btn-acessibilidade" id="btn-acessibilidade" type="button" aria-label="Opções de acessibilidade" title="Acessibilidade" aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-acessibilidade">
+            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="4.5" r="2"></circle>
+                <path d="M5 8.5h14M12 8.5V14M12 14l-3.5 6M12 14l3.5 6"></path>
+            </svg>
+        </button>
+
+        <div class="painel-flutuante painel-acessibilidade" id="painel-acessibilidade" role="dialog" aria-modal="false" aria-labelledby="painel-acess-titulo" tabindex="-1" hidden>
+            <div class="uy-painel-cabeca">
+                <p class="uy-painel-titulo" id="painel-acess-titulo">Acessibilidade</p>
+                <button type="button" class="uy-painel-fechar" data-acess="fechar" aria-label="Fechar opções de acessibilidade"><span aria-hidden="true">&times;</span></button>
+            </div>
+
+            <div class="uy-grupo" role="group" aria-labelledby="acess-grupo-fonte">
+                <p class="uy-grupo-titulo" id="acess-grupo-fonte">Tamanho da letra</p>
+                <div class="uy-fonte-linha">
+                    <button type="button" class="uy-btn" data-acess="diminuir" aria-label="Diminuir letra">A&minus;</button>
+                    <button type="button" class="uy-btn" data-acess="aumentar" aria-label="Aumentar letra">A+</button>
+                    <button type="button" class="uy-btn" data-acess="padrao">Padrão</button>
+                </div>
+                <p class="uy-fonte-valor">Tamanho atual: <span id="acess-fonte-valor">100%</span></p>
+            </div>
+
+            <div class="uy-grupo" role="group" aria-labelledby="acess-grupo-opcoes">
+                <p class="uy-grupo-titulo" id="acess-grupo-opcoes">Recursos</p>
+                <div class="uy-lista-opcoes">
+                    <button type="button" class="uy-opcao" data-opcao="contraste" aria-pressed="false"><span>Alto contraste</span><span class="uy-chave" aria-hidden="true"></span></button>
+                    <button type="button" class="uy-opcao" data-opcao="espacamento" aria-pressed="false"><span>Espaçamento de letras e linhas</span><span class="uy-chave" aria-hidden="true"></span></button>
+                    <button type="button" class="uy-opcao" data-opcao="dislexia" aria-pressed="false"><span>Fonte para dislexia</span><span class="uy-chave" aria-hidden="true"></span></button>
+                    <button type="button" class="uy-opcao" data-opcao="links" aria-pressed="false"><span>Destaque de links</span><span class="uy-chave" aria-hidden="true"></span></button>
+                    <button type="button" class="uy-opcao" data-opcao="pausar" aria-pressed="false"><span>Pausar animações</span><span class="uy-chave" aria-hidden="true"></span></button>
+                    <button type="button" class="uy-opcao" data-opcao="cursor" aria-pressed="false"><span>Cursor ampliado</span><span class="uy-chave" aria-hidden="true"></span></button>
+                    <button type="button" class="uy-opcao" data-opcao="leitura" aria-pressed="false"><span>Leitura facilitada</span><span class="uy-chave" aria-hidden="true"></span></button>
+                </div>
+            </div>
+
+            <button type="button" class="uy-btn uy-restaurar" data-acess="restaurar">Restaurar tudo ao padrão</button>
+            <p class="uy-so-leitor" id="acess-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <button class="btn-tema" id="btn-tema" type="button" aria-label="Escolher tema de cores (atual: Escuro)" title="Tema de cores" aria-haspopup="true" aria-expanded="false" aria-controls="painel-tema">
+            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8.2-9-8.2z"></path>
+                <circle cx="7.5" cy="11" r="1" fill="currentColor"></circle>
+                <circle cx="10.5" cy="7" r="1" fill="currentColor"></circle>
+                <circle cx="15.5" cy="7.5" r="1" fill="currentColor"></circle>
+            </svg>
+        </button>
+
+        <div class="painel-flutuante painel-tema" id="painel-tema" role="group" aria-labelledby="painel-tema-titulo" hidden>
+            <p class="uy-painel-titulo" id="painel-tema-titulo">Tema de cores</p>
+            <div class="uy-temas-grade" role="radiogroup" aria-labelledby="painel-tema-titulo">
+                <button type="button" class="uy-tema-opcao" role="radio" aria-checked="false" tabindex="-1" data-tema="claro"><span class="uy-amostra uy-amostra-claro" aria-hidden="true"></span><span>Claro</span></button>
+                <button type="button" class="uy-tema-opcao" role="radio" aria-checked="true" tabindex="0" data-tema="escuro"><span class="uy-amostra uy-amostra-escuro" aria-hidden="true"></span><span>Escuro</span></button>
+                <button type="button" class="uy-tema-opcao" role="radio" aria-checked="false" tabindex="-1" data-tema="marrom"><span class="uy-amostra uy-amostra-marrom" aria-hidden="true"></span><span>Marrom</span></button>
+                <button type="button" class="uy-tema-opcao" role="radio" aria-checked="false" tabindex="-1" data-tema="vintage"><span class="uy-amostra uy-amostra-vintage" aria-hidden="true"></span><span>Vintage</span></button>
+            </div>
+        </div>
+        <!-- ===== FIM: ACESSIBILIDADE + TEMA ===== -->
